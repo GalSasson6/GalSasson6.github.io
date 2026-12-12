@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Screen for iPhone // Interactive Simulator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #0c1f1a 0%, #05080d 78%);
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, 'Space Grotesk', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .iphone {
+      width: min(610px, 100%);
+      background: #0a0f18;
+      border: 4px solid #263143;
+      border-radius: 34px;
+      padding: 18px 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255,255,255,0.08);
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .art-col { display: flex; flex-direction: column; gap: 10px; }
+    .cover {
+      width: 185px; height: 185px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.5);
+    }
+    .vinyl {
+      width: 112px; height: 112px; border-radius: 50%;
+      background: radial-gradient(circle, #060910 22%, #111827 24%, #090d14 68%, #1e293b 70%);
+      border: 2px solid rgba(255,255,255,0.2);
+      animation: spin 10s linear infinite;
+    }
+    .vinyl.paused { animation-play-state: paused; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .meta-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #10b981;
+    }
+    .right-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .track-title { font-size: 20px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-artist { font-size: 13px; color: #94a3b8; }
+    .lyrics-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 7px;
+      min-height: 112px; justify-content: center;
+    }
+    .lyric { font-size: 13px; color: #475569; transition: all 0.25s ease; }
+    .lyric.active { font-size: 15.5px; font-weight: 700; color: #f8fafc; text-shadow: 0 0 18px rgba(16,185,129,0.4); }
+    .lyric.next { color: #94a3b8; }
+    .prog-wrap { display: flex; flex-direction: column; gap: 5px; }
+    .bar { height: 6px; border-radius: 99px; background: #1e293b; overflow: hidden; cursor: pointer; }
+    .fill { height: 100%; background: #10b981; width: 35%; transition: width 0.2s linear; }
+    .times {
+      display: flex; justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #64748b;
+    }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    button {
+      cursor: pointer; border-radius: 9px; padding: 7px 12px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      background: #141c2b; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.22);
+    }
+    button:hover { border-color: #10b981; color: #10b981; }
+    button.primary { background: #10b981; color: #03150f; border-color: #10b981; }
+  </style>
+</head>
+<body>
+  <div class="iphone">
+    <div class="art-col">
+      <div class="cover" id="cover">
+        <div class="vinyl" id="vinyl"></div>
+      </div>
+      <div class="meta-row">
+        <span>LRCLIB SYNC</span>
+        <span id="plays">PLAYS: 64</span>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div>
+        <div class="track-title" id="title">Nightcall</div>
+        <div class="track-artist" id="artist">Kavinsky · OutRun</div>
+      </div>
+      <div class="lyrics-box" id="lyrics"></div>
+      <div class="prog-wrap">
+        <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+        <div class="times"><span id="cur">0:42</span><span id="dur">4:18</span></div>
+      </div>
+      <div class="controls">
+        <button id="prevBtn">Prev</button>
+        <button class="primary" id="playBtn">Pause</button>
+        <button id="nextBtn">Next Track</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tracks = [
+      {
+        title: 'Nightcall', artist: 'Kavinsky · OutRun', plays: 64, dur: 258,
+        grad: 'linear-gradient(135deg, #10b981, #0ea5e9)',
+        lines: [
+          "I'm giving you a night call to tell you how I feel",
+          "There's something inside you",
+          "It's hard to explain",
+          "They're talking about you, boy",
+          "But you're still the same"
+        ]
+      },
+      {
+        title: 'Instant Crush', artist: 'Daft Punk · Random Access Memories', plays: 82, dur: 337,
+        grad: 'linear-gradient(135deg, #a78bfa, #ec4899)',
+        lines: [
+          "I didn't want to be the one to forget",
+          "I thought of everything I'd never regret",
+          "A little time with you is all that I get",
+          "That's all we need because it's all we can take"
+        ]
+      },
+      {
+        title: 'Resonance', artist: 'HOME · Odyssey', plays: 119, dur: 212,
+        grad: 'linear-gradient(135deg, #f59e0b, #22d3ee)',
+        lines: [
+          "[ Instrumental Synthwave Arpeggio ]",
+          "Synced via LRCLIB · ESP32 → SwiftUI Port",
+          "Compiled on Linux via xtool (Swift 6.4)",
+          "Always-on iPhone 17+ Desk Display"
+        ]
+      }
+    ];
+
+    let idx = 0;
+    let playing = true;
+    let sec = 42;
+
+    const cover = document.getElementById('cover');
+    const vinyl = document.getElementById('vinyl');
+    const titleEl = document.getElementById('title');
+    const artistEl = document.getElementById('artist');
+    const playsEl = document.getElementById('plays');
+    const lyricsEl = document.getElementById('lyrics');
+    const fillEl = document.getElementById('fill');
+    const curEl = document.getElementById('cur');
+    const durEl = document.getElementById('dur');
+    const playBtn = document.getElementById('playBtn');
+
+    function fmt(s) {
+      const m = Math.floor(s / 60);
+      const r = Math.floor(s % 60);
+      return `${m}:${String(r).padStart(2, '0')}`;
+    }
+
+    function render() {
+      const tr = tracks[idx];
+      cover.style.background = tr.grad;
+      titleEl.textContent = tr.title;
+      artistEl.textContent = tr.artist;
+      playsEl.textContent = `PLAYS: ${tr.plays}`;
+      durEl.textContent = fmt(tr.dur);
+      curEl.textContent = fmt(sec);
+      fillEl.style.width = `${(sec / tr.dur) * 100}%`;
+      vinyl.classList.toggle('paused', !playing);
+      playBtn.textContent = playing ? 'Pause' : 'Play';
+
+      const lineIdx = Math.floor((sec / 4) % tr.lines.length);
+      const prev = tr.lines[(lineIdx - 1 + tr.lines.length) % tr.lines.length];
+      const curr = tr.lines[lineIdx];
+      const next = tr.lines[(lineIdx + 1) % tr.lines.length];
+      lyricsEl.innerHTML = `
+        <div class="lyric">${prev}</div>
+        <div class="lyric active">${curr}</div>
+        <div class="lyric next">${next}</div>
+      `;
+    }
+
+    document.getElementById('playBtn').addEventListener('click', () => { playing = !playing; render(); });
+    document.getElementById('nextBtn').addEventListener('click', () => { idx = (idx + 1) % tracks.length; sec = 12; render(); });
+    document.getElementById('prevBtn').addEventListener('click', () => { idx = (idx - 1 + tracks.length) % tracks.length; sec = 12; render(); });
+    document.getElementById('bar').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      sec = ((e.clientX - rect.left) / rect.width) * tracks[idx].dur;
+      render();
+    });
+
+    setInterval(() => {
+      if (!playing) return;
+      sec += 1;
+      if (sec >= tracks[idx].dur) {
+        tracks[idx].plays += 1;
+        sec = 0;
+      }
+      render();
+    }, 1000);
+
+    render();
+  </script>
+</body>
+</html>

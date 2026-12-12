@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <pattern id="gef" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glef" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#070a10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="#070a10"/>
+  <rect width="960" height="540" fill="url(#gef)"/>
+  <rect width="960" height="540" fill="url(#glef)"/>
+  <rect x="24" y="24" width="912" height="492" rx="16" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="1.5"/>
+  <text x="52" y="64" fill="#818cf8" font-family="monospace" font-size="14" letter-spacing="2">PYTHON · PYMUPDF · GEMINI AI</text>
+  <text x="908" y="64" text-anchor="end" fill="#22d3ee" font-family="monospace" font-size="13">EXAM PREP PIPELINE</text>
+
+  <!-- Pipeline 4 stages -->
+  <rect x="56" y="138" width="182" height="192" rx="14" fill="#0c1220" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="74" y="172" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">01 // CRAWL</text>
+  <text x="74" y="204" fill="#f8fafc" font-family="sans-serif" font-size="17" font-weight="700">Course Drive</text>
+  <text x="74" y="228" fill="#94a3b8" font-family="monospace" font-size="11.5">• Synced folders</text>
+  <text x="74" y="250" fill="#94a3b8" font-family="monospace" font-size="11.5">• .lnk shortcuts</text>
+  <text x="74" y="272" fill="#94a3b8" font-family="monospace" font-size="11.5">• Year dedup</text>
+  <text x="74" y="306" fill="#38bdf8" font-family="monospace" font-size="11">pywin32</text>
+
+  <path d="M 238 234 L 274 234" stroke="#818cf8" stroke-width="2.5" stroke-dasharray="5 4"/>
+
+  <rect x="274" y="138" width="188" height="192" rx="14" fill="#0c1220" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="292" y="172" fill="#a78bfa" font-family="monospace" font-size="12" font-weight="bold">02 // CLASSIFY</text>
+  <text x="292" y="204" fill="#f8fafc" font-family="sans-serif" font-size="17" font-weight="700">Gemini Tagger</text>
+  <text x="292" y="228" fill="#94a3b8" font-family="monospace" font-size="11.5">• Syllabus match</text>
+  <text x="292" y="250" fill="#94a3b8" font-family="monospace" font-size="11.5">• Multi-key pool</text>
+  <text x="292" y="272" fill="#94a3b8" font-family="monospace" font-size="11.5">• Question JSON</text>
+  <text x="292" y="306" fill="#a78bfa" font-family="monospace" font-size="11">google-genai</text>
+
+  <path d="M 462 234 L 498 234" stroke="#818cf8" stroke-width="2.5" stroke-dasharray="5 4"/>
+
+  <rect x="498" y="138" width="184" height="192" rx="14" fill="#0c1220" stroke="#10b981" stroke-width="1.8"/>
+  <text x="516" y="172" fill="#10b981" font-family="monospace" font-size="12" font-weight="bold">03 // INDEX</text>
+  <text x="516" y="204" fill="#f8fafc" font-family="sans-serif" font-size="17" font-weight="700">Excel Tracker</text>
+  <text x="516" y="228" fill="#94a3b8" font-family="monospace" font-size="11.5">• Filter by topic</text>
+  <text x="516" y="250" fill="#94a3b8" font-family="monospace" font-size="11.5">• Exam year map</text>
+  <text x="516" y="272" fill="#94a3b8" font-family="monospace" font-size="11.5">• Question index</text>
+  <text x="516" y="306" fill="#10b981" font-family="monospace" font-size="11">openpyxl</text>
+
+  <path d="M 682 234 L 718 234" stroke="#818cf8" stroke-width="2.5" stroke-dasharray="5 4"/>
+
+  <rect x="718" y="138" width="186" height="192" rx="14" fill="#0c1220" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="736" y="172" fill="#f59e0b" font-family="monospace" font-size="12" font-weight="bold">04 // CROP</text>
+  <text x="736" y="204" fill="#f8fafc" font-family="sans-serif" font-size="17" font-weight="700">Topic Packs</text>
+  <text x="736" y="228" fill="#94a3b8" font-family="monospace" font-size="11.5">• HE / EN headers</text>
+  <text x="736" y="250" fill="#94a3b8" font-family="monospace" font-size="11.5">• Exact PDF slice</text>
+  <text x="736" y="272" fill="#94a3b8" font-family="monospace" font-size="11.5">• Clean PNGs</text>
+  <text x="736" y="306" fill="#f59e0b" font-family="monospace" font-size="11">PyMuPDF (fitz)</text>
+
+  <text x="52" y="454" fill="#f8fafc" font-family="sans-serif" font-size="30" font-weight="700">ExamFinder (FileScanner v2)</text>
+  <text x="52" y="484" fill="#94a3b8" font-family="monospace" font-size="14">PAST-EXAM PDF CRAWLER · GEMINI SYLLABUS TAGGER · TOPIC QUESTION CROPPER</text>
+</svg>

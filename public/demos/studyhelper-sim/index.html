@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyHelper // Overtime Pomodoro Interactive Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #161d2d 0%, #070a10 78%);
+      color: #f1f5f9;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      width: min(440px, 100%);
+      background: rgba(18, 24, 38, 0.85);
+      border: 1px solid rgba(148,163,184,0.24);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(18px);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 99px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+      background: rgba(34,211,238,0.12); color: #22d3ee; margin-bottom: 10px;
+    }
+    .pill.overtime { background: rgba(245,158,11,0.16); color: #f59e0b; }
+    .pill.brk { background: rgba(16,185,129,0.16); color: #10b981; }
+    .timer {
+      font-family: 'JetBrains Mono', monospace; font-size: 52px; font-weight: 700;
+      letter-spacing: -0.02em; margin: 6px 0;
+    }
+    .sub { font-size: 12.5px; color: #94a3b8; margin-bottom: 16px; }
+    .prompt {
+      background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.4);
+      border-radius: 12px; padding: 12px; margin-bottom: 14px;
+    }
+    .prompt p { font-size: 13px; font-weight: 600; color: #fde68a; margin-bottom: 10px; }
+    .btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    button {
+      cursor: pointer; border-radius: 9px; padding: 9px 14px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700;
+      border: 1px solid rgba(148,163,184,0.25); background: #141c2c; color: #f1f5f9;
+    }
+    button.primary { background: #22d3ee; color: #041019; border-color: #22d3ee; }
+    button.amber { background: #f59e0b; color: #1a1002; border-color: #f59e0b; }
+    button.green { background: #10b981; color: #03150f; border-color: #10b981; }
+    .earn {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(148,163,184,0.15);
+      display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="pill" id="phasePill">STUDY SESSION · 60x DEMO SPEED</div>
+    <div class="timer" id="clock">00:08</div>
+    <div class="sub" id="sub">Planned 25:00 study → 5:00 break (demo starts near end so you can test overtime!)</div>
+
+    <div class="prompt" id="promptBox" style="display:none">
+      <p>Did you finish studying?</p>
+      <div class="btns">
+        <button class="amber" id="keepBtn">Keep Studying (+Overtime)</button>
+        <button class="green" id="breakBtn">Take Earned Break</button>
+      </div>
+    </div>
+
+    <div class="btns" id="stdBtns">
+      <button class="primary" id="finishNowBtn">Skip to End</button>
+      <button id="resetBtn">Reset Demo</button>
+    </div>
+
+    <div class="earn">
+      <span>OVERTIME: <strong id="otVal" style="color:#f59e0b">+0:00</strong></span>
+      <span>EARNED BREAK: <strong id="brkVal" style="color:#10b981">5:00</strong></span>
+    </div>
+  </div>
+
+  <script>
+    let mode = 'study'; // study | prompt | overtime | break
+    let remaining = 5;  // starts 5 demo-ticks before finish
+    let overtimeMin = 0;
+    let breakSec = 300;
+
+    const pill = document.getElementById('phasePill');
+    const clock = document.getElementById('clock');
+    const sub = document.getElementById('sub');
+    const promptBox = document.getElementById('promptBox');
+    const stdBtns = document.getElementById('stdBtns');
+    const otVal = document.getElementById('otVal');
+    const brkVal = document.getElementById('brkVal');
+
+    function fmt(s) {
+      const m = Math.floor(s / 60);
+      const r = Math.floor(s % 60);
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function updateUI() {
+      const earnedBreakSec = 300 + Math.round(overtimeMin * 12); // 25/5 ratio => +12s break per 1m overtime
+      otVal.textContent = `+${overtimeMin}:00`;
+      brkVal.textContent = fmt(earnedBreakSec);
+
+      if (mode === 'study') {
+        pill.className = 'pill';
+        pill.textContent = 'STUDY SESSION · ENDING SOON';
+        clock.textContent = fmt(remaining);
+        promptBox.style.display = 'none';
+        stdBtns.style.display = 'flex';
+      } else if (mode === 'prompt') {
+        pill.className = 'pill overtime';
+        pill.textContent = 'SESSION COMPLETE';
+        clock.textContent = '00:00';
+        promptBox.style.display = 'block';
+        stdBtns.style.display = 'none';
+      } else if (mode === 'overtime') {
+        pill.className = 'pill overtime';
+        pill.textContent = 'OVERTIME FLOW · EARNING BREAK';
+        clock.textContent = `+${fmt(overtimeMin * 60)}`;
+        sub.textContent = 'Proportional 5:1 rule: every 5 min of overtime earns +1 min of break!';
+        promptBox.style.display = 'none';
+        stdBtns.innerHTML = `<button class="green" id="takeBrk2">Finish & Take ${fmt(earnedBreakSec)} Break</button><button id="reset2">Reset</button>`;
+        stdBtns.style.display = 'flex';
+        document.getElementById('takeBrk2').onclick = () => { breakSec = earnedBreakSec; mode = 'break'; updateUI(); };
+        document.getElementById('reset2').onclick = reset;
+      } else if (mode === 'break') {
+        pill.className = 'pill brk';
+        pill.textContent = 'EARNED BREAK TIME';
+        clock.textContent = fmt(breakSec);
+        sub.textContent = 'Enjoy your proportionally earned break!';
+        promptBox.style.display = 'none';
+        stdBtns.innerHTML = `<button id="reset3">Run Again</button>`;
+        stdBtns.style.display = 'flex';
+        document.getElementById('reset3').onclick = reset;
+      }
+    }
+
+    function reset() {
+      mode = 'study'; remaining = 5; overtimeMin = 0; breakSec = 300;
+      sub.textContent = 'Planned 25:00 study → 5:00 break (demo starts near end so you can test overtime!)';
+      stdBtns.innerHTML = `<button class="primary" id="finishNowBtn">Skip to End</button><button id="resetBtn">Reset Demo</button>`;
+      document.getElementById('finishNowBtn').onclick = () => { remaining = 0; mode = 'prompt'; updateUI(); };
+      document.getElementById('resetBtn').onclick = reset;
+      updateUI();
+    }
+
+    document.getElementById('keepBtn').onclick = () => { mode = 'overtime'; overtimeMin = 1; updateUI(); };
+    document.getElementById('breakBtn').onclick = () => { breakSec = 300; mode = 'break'; updateUI(); };
+    document.getElementById('finishNowBtn').onclick = () => { remaining = 0; mode = 'prompt'; updateUI(); };
+    document.getElementById('resetBtn').onclick = reset;
+
+    setInterval(() => {
+      if (mode === 'study') {
+        remaining = Math.max(0, remaining - 1);
+        if (remaining === 0) mode = 'prompt';
+        updateUI();
+      } else if (mode === 'overtime') {
+        overtimeMin += 1;
+        updateUI();
+      } else if (mode === 'break') {
+        breakSec = Math.max(0, breakSec - 15);
+        updateUI();
+      }
+    }, 850);
+
+    updateUI();
+  </script>
+</body>
+</html>

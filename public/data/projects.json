@@ -1,0 +1,753 @@
+{
+    "profile":  {
+                    "handle":  "GAL.DEV",
+                    "name":  "Gal Sasson",
+                    "role":  "B.Sc. Computer Science Student · Ben-Gurion University",
+                    "bio":  "2nd-year Computer Science student at Ben-Gurion University building web and iOS apps, native Windows utilities, computer-vision tools, 3D browser games, and self-hosted automation services.",
+                    "githubUrl":  "https://github.com/GalSasson6",
+                    "linkedinUrl":  "https://www.linkedin.com/in/gal-sasson-b411513a1/",
+                    "location":  "Be\u0027er Sheva \u0026 Central District",
+                    "statusText":  "15 PROJECTS // 6 INTERACTIVE"
+                },
+    "categories":  [
+                       {
+                           "id":  "all",
+                           "label":  "All Projects",
+                           "shortCode":  "ALL"
+                       },
+                       {
+                           "id":  "ai",
+                           "label":  "AI \u0026 Agents",
+                           "shortCode":  "AI"
+                       },
+                       {
+                           "id":  "games",
+                           "label":  "3D \u0026 Vision",
+                           "shortCode":  "3D"
+                       },
+                       {
+                           "id":  "apps",
+                           "label":  "Apps \u0026 IoT",
+                           "shortCode":  "APP"
+                       },
+                       {
+                           "id":  "automation",
+                           "label":  "Bots \u0026 Data",
+                           "shortCode":  "BOT"
+                       }
+                   ],
+    "projects":  [
+                     {
+                         "id":  "boatgame",
+                         "code":  "MOD-01",
+                         "order":  1,
+                         "title":  "BoatGame",
+                         "tagline":  "Modular boat building and island exploration game built in Unity 6.",
+                         "summary":  "Build custom boats and amphibious vehicles block-by-block in a floating garage, sail across an archipelago, and collect resources for upgrades. Uses custom multi-point buoyancy physics (AddForceAtPosition) that recalculates mass, center of mass, and stability live as blocks are added or removed, paired with a swimming/crouching character controller and automated tests.",
+                         "category":  "games",
+                         "categories":  [
+                                            "games"
+                                        ],
+                         "featured":  true,
+                         "status":  "prototype",
+                         "visibility":  "private",
+                         "year":  "2026",
+                         "accent":  "#22d3ee",
+                         "tech":  [
+                                      "Unity 6",
+                                      "C#",
+                                      "Blender"
+                                  ],
+                         "highlights":  [
+                                            "Block-by-block vehicle construction in a floating mothership garage",
+                                            "Custom multi-point buoyancy physics recomputing mass, center of mass, and stability on edit",
+                                            "Swimming and crouching player controller backed by an automated test suite"
+                                        ],
+                         "thumbnail":  "./media/boatgame-raft-driving.png",
+                         "thumbnailFit":  "cover",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/boatgame-raft-driving.png",
+                                                 "caption":  "Sailing a custom-built raft across the archipelago",
+                                                 "frame":  "wide"
+                                             },
+                                             {
+                                                 "src":  "./media/boatgame-build-mode-raft.png",
+                                                 "caption":  "Modular block build mode on the water next to the mothership",
+                                                 "frame":  "wide"
+                                             },
+                                             {
+                                                 "src":  "./media/boatgame-build-mode-2.png",
+                                                 "caption":  "Editing modular hull and functional blocks live",
+                                                 "frame":  "wide"
+                                             },
+                                             {
+                                                 "src":  "./media/boatgame-MothershipEngine_Unity_Final.png",
+                                                 "caption":  "Blender-modeled mothership engine rendered in Unity 6",
+                                                 "frame":  "wide"
+                                             }
+                                         ],
+                         "oledText":  "MOD-01 BOATGAME // UNITY 6"
+                     },
+                     {
+                         "id":  "drift-city",
+                         "code":  "MOD-02",
+                         "order":  2,
+                         "title":  "Drift City 3D",
+                         "tagline":  "Browser-based 3D top-down driving and drifting game built with Three.js.",
+                         "summary":  "Top-down driving game set in an endless procedurally generated city, modeled on the handling of Absolute Drift. Uses a decoupled bicycle-model drift physics engine with adjustable handling, AI rival races, police chases, online multiplayer, an in-game shop with unlockable drift trails, airport departures to a tropical island map, and headless Node simulation scripts for tuning handling, traffic, chases, and races.",
+                         "category":  "games",
+                         "categories":  [
+                                            "games"
+                                        ],
+                         "featured":  true,
+                         "status":  "playable",
+                         "visibility":  "local",
+                         "year":  "2026",
+                         "accent":  "#f43f5e",
+                         "tech":  [
+                                      "Three.js",
+                                      "JavaScript",
+                                      "Vite",
+                                      "WebGL",
+                                      "Physics Sim"
+                                  ],
+                         "highlights":  [
+                                            "Playable modes: Racing, Free Drive, Police Chase, Online Multiplayer, and Leaderboards",
+                                            "Endless procedural city plus airport flights to a tropical island map and unlockable drift trails",
+                                            "Decoupled pure-JS bicycle physics with headless Node test suites for handling, traffic, chase, and races"
+                                        ],
+                         "thumbnail":  "./media/drift-city-poster.jpg",
+                         "thumbnailFit":  "cover",
+                         "previewVideo":  "./media/drift-city-demo.mp4",
+                         "screenshots":  [
+                                             {
+                                                 "type":  "video",
+                                                 "src":  "./media/drift-city-demo.mp4",
+                                                 "poster":  "./media/drift-city-poster.jpg",
+                                                 "caption":  "33-second gameplay clip: procedural city drifting, roundabout chase, and minimap HUD",
+                                                 "frame":  "wide"
+                                             },
+                                             {
+                                                 "type":  "image",
+                                                 "src":  "./media/drift-city-poster.jpg",
+                                                 "caption":  "Top-down city intersection and pursuit HUD",
+                                                 "frame":  "wide"
+                                             }
+                                         ],
+                         "interactive":  {
+                                             "type":  "iframe",
+                                             "url":  "./demos/drift-city/index.html",
+                                             "aspectRatio":  "16/10",
+                                             "controlsHint":  "W/S throttle · A/D steer · SPACE handbrake · C clear skids · T tuning · R reset · ESC menu",
+                                             "launchLabel":  "Play Live Three.js Build",
+                                             "defaultExpanded":  true
+                                         },
+                         "mentions":  [
+                                          {
+                                              "label":  "LinkedIn Post",
+                                              "url":  "https://www.linkedin.com/feed/update/urn:li:activity:7513515283332911104/"
+                                          }
+                                      ],
+                         "oledText":  "MOD-02 DRIFT CITY // THREE.JS"
+                     },
+                     {
+                         "id":  "nourish",
+                         "code":  "MOD-03",
+                         "order":  3,
+                         "title":  "Nourish",
+                         "tagline":  "Meal and progress-photo tracker for Web and native SwiftUI iOS.",
+                         "summary":  "Mobile-first nutrition tracker using Gemini to estimate calories and macros from meal photos or text and sort progress photos by pose, with every AI estimate editable before saving. Built both as a React/TypeScript web app (with multi-key Gemini rotation and USDA FoodData Central lookup) and a native SwiftUI iOS port compiled on Linux via xtool, including Keychain storage and home-screen calorie widgets.",
+                         "category":  "ai",
+                         "categories":  [
+                                            "ai",
+                                            "apps"
+                                        ],
+                         "featured":  true,
+                         "status":  "live",
+                         "visibility":  "public",
+                         "year":  "2026",
+                         "accent":  "#fb7185",
+                         "tech":  [
+                                      "TypeScript",
+                                      "React",
+                                      "SwiftUI",
+                                      "Gemini AI",
+                                      "Docker"
+                                  ],
+                         "highlights":  [
+                                            "Meal photo and text nutrition estimation backed by USDA FoodData Central lookup",
+                                            "Automatic pose sorting for progress photos with reviewable, editable AI outputs",
+                                            "Native SwiftUI iOS port built on Linux via xtool with Keychain storage and home-screen widgets"
+                                        ],
+                         "thumbnail":  "./media/nourish-today.png",
+                         "thumbnailFit":  "contain",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/nourish-today.png",
+                                                 "caption":  "Daily calorie ring, macro targets, and energy summary on iPhone",
+                                                 "frame":  "phone"
+                                             },
+                                             {
+                                                 "src":  "./media/nourish-scan.png",
+                                                 "caption":  "Meal scan, food presets, water tracker, and daily meal log",
+                                                 "frame":  "phone"
+                                             }
+                                         ],
+                         "links":  {
+                                       "repo":  "https://github.com/GalSasson6/nourish"
+                                   },
+                         "oledText":  "MOD-03 NOURISH // WEB + iOS"
+                     },
+                     {
+                         "id":  "mind-map",
+                         "code":  "MOD-04",
+                         "order":  4,
+                         "title":  "Mind Map",
+                         "tagline":  "Interactive course mind-mapping workspace with LaTeX, Typst, sketching, and Gemini OCR.",
+                         "summary":  "Next.js study app where each university course is organized as an interactive, auto-laid-out node graph. Nodes support Markdown, GFM tables, KaTeX math, Typst-to-SVG diagrams, Hebrew handwriting fonts, and an inline drawing pad, with Gemini OCR and summarization backed by automatic API key rotation and model fallback.",
+                         "category":  "ai",
+                         "categories":  [
+                                            "ai"
+                                        ],
+                         "featured":  true,
+                         "status":  "live",
+                         "visibility":  "public",
+                         "year":  "2026",
+                         "accent":  "#a78bfa",
+                         "tech":  [
+                                      "Next.js",
+                                      "TypeScript",
+                                      "React Flow",
+                                      "KaTeX",
+                                      "Gemini AI"
+                                  ],
+                         "highlights":  [
+                                            "React Flow + dagre auto-layout canvas with minimap and collapsible branches",
+                                            "Markdown, KaTeX math, Typst-to-SVG compilation, Hebrew handwriting fonts, and inline sketch pad",
+                                            "Gemini OCR and summarization with multi-key rotation and automatic model fallback"
+                                        ],
+                         "thumbnail":  "./media/mindmap-updated.jpg",
+                         "thumbnailFit":  "cover",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/mindmap-updated.jpg",
+                                                 "caption":  "SVM, Margin, and Separability nodes with KaTeX math rendering",
+                                                 "frame":  "browser"
+                                             },
+                                             {
+                                                 "src":  "./media/mindmap.png",
+                                                 "caption":  "Full course mind-map overview with minimap",
+                                                 "frame":  "browser"
+                                             }
+                                         ],
+                         "links":  {
+                                       "repo":  "https://github.com/GalSasson6/mindmap_V2"
+                                   },
+                         "oledText":  "MOD-04 MIND MAP // NEXT.JS"
+                     },
+                     {
+                         "id":  "studyhelper",
+                         "code":  "MOD-05",
+                         "order":  5,
+                         "title":  "StudyHelper",
+                         "tagline":  "Overtime-aware Windows 11 Pomodoro desktop app with streak analytics and focus alerts.",
+                         "summary":  "Compact Electron desktop timer with native Windows 11 Mica styling. When a study block ends, it prompts whether you finished or want to keep going; overtime automatically earns proportional extra break time. Includes planned-vs-overtime charts, streak tracking, wake-on-unlock auto-open, and optional distraction alerts when Discord or X/Twitter takes window focus.",
+                         "category":  "apps",
+                         "categories":  [
+                                            "apps"
+                                        ],
+                         "featured":  false,
+                         "status":  "playable",
+                         "visibility":  "private",
+                         "year":  "2026",
+                         "accent":  "#38bdf8",
+                         "tech":  [
+                                      "Electron",
+                                      "JavaScript",
+                                      "Windows 11 Mica"
+                                  ],
+                         "highlights":  [
+                                            "Overtime mode earns proportional extra break time (5:1 ratio or 1:1 configurable)",
+                                            "7-day and 30-day planned-vs-overtime charts, streak tracking, and wake-on-unlock auto-open",
+                                            "Optional focus guard beeps when Discord or X/Twitter steals window focus"
+                                        ],
+                         "thumbnail":  "./media/studyhelper.png",
+                         "thumbnailFit":  "contain",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/studyhelper.png",
+                                                 "caption":  "Active Pomodoro study session UI with Windows 11 Mica styling",
+                                                 "frame":  "browser"
+                                             },
+                                             {
+                                                 "src":  "./media/studyhelper-stats.png",
+                                                 "caption":  "7-day statistics view with Planned Time vs. Overtime bars, streak counter, and session log",
+                                                 "frame":  "browser"
+                                             },
+                                             {
+                                                 "src":  "./media/studyhelper-overtime-prompt.png",
+                                                 "caption":  "End-of-session prompt to continue into overtime or start the break",
+                                                 "frame":  "browser"
+                                             },
+                                             {
+                                                 "src":  "./media/studyhelper-overtime-active.png",
+                                                 "caption":  "Overtime mode counting up with dual blue/amber ring and earned break time",
+                                                 "frame":  "browser"
+                                             }
+                                         ],
+                         "interactive":  {
+                                             "type":  "iframe",
+                                             "url":  "./demos/studyhelper-sim/index.html",
+                                             "aspectRatio":  "16/10",
+                                             "controlsHint":  "Wait 5s or click \u0027Skip to End\u0027 to test the \u0027Keep Studying (+Overtime)\u0027 break calculation",
+                                             "launchLabel":  "Try Overtime Timer Demo"
+                                         },
+                         "oledText":  "MOD-05 STUDYHELPER // ELECTRON"
+                     },
+                     {
+                         "id":  "spotify-iphone-screen",
+                         "code":  "MOD-06",
+                         "order":  6,
+                         "title":  "Spotify Screen for iPhone",
+                         "tagline":  "Native iOS 17+ SwiftUI Spotify desk display with synced lyrics and listen counters.",
+                         "summary":  "Dedicated always-on landscape iPhone desk display built in native SwiftUI (iOS 17+) and compiled on Linux via xtool. Displays live Spotify playback, artwork, time-synced LRCLIB lyrics, Up Next queue, active output device, and persistent per-song and per-artist listen counters.",
+                         "category":  "apps",
+                         "categories":  [
+                                            "apps"
+                                        ],
+                         "featured":  false,
+                         "status":  "playable",
+                         "visibility":  "private",
+                         "year":  "2026",
+                         "accent":  "#10b981",
+                         "tech":  [
+                                      "SwiftUI",
+                                      "iOS 17",
+                                      "Spotify API",
+                                      "xtool"
+                                  ],
+                         "highlights":  [
+                                            "Native SwiftUI landscape desk UI (iOS 17+) with artwork, output device indicator, and Up Next queue",
+                                            "Time-synced LRCLIB lyrics paired with persistent song and artist listen counters",
+                                            "Compiled and packaged directly from Linux using xtool (Swift 6.4)"
+                                        ],
+                         "thumbnail":  "./media/spotify-iphone-sidebar.jpg",
+                         "thumbnailFit":  "cover",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/spotify-iphone-sidebar.jpg",
+                                                 "caption":  "Landscape desk layout with synced lyrics, song/artist listen counters, output device, and Up Next queue",
+                                                 "frame":  "hardware"
+                                             },
+                                             {
+                                                 "src":  "./media/spotify-iphone-lyrics.jpg",
+                                                 "caption":  "Fullscreen synced LRCLIB lyrics view with playback bar",
+                                                 "frame":  "hardware"
+                                             }
+                                         ],
+                         "interactive":  {
+                                             "type":  "iframe",
+                                             "url":  "./demos/spotify-iphone-sim/index.html",
+                                             "aspectRatio":  "16/10",
+                                             "controlsHint":  "Switch tracks, scrub the progress bar, and watch synced lyrics advance",
+                                             "launchLabel":  "Try iPhone Desk Simulator"
+                                         },
+                         "oledText":  "MOD-06 SPOTIFY DECK // SWIFTUI"
+                     },
+                     {
+                         "id":  "esp32-smart-desk-dashboard",
+                         "code":  "MOD-07",
+                         "order":  7,
+                         "title":  "ESP32 Smart Desk Dashboard",
+                         "tagline":  "Embedded C++ 7-inch touch dashboard for Spotify, lyrics, Jira tasks, system stats, and smart home controls.",
+                         "summary":  "Embedded C++ dashboard built with PlatformIO for an ESP32 7-inch touchscreen display. Integrates real-time Spotify playback (OAuth refresh token flow), synced lyrics, Jira task tracking, live Glances server telemetry, and smart home TV and lighting controls over custom Wi-Fi API clients.",
+                         "category":  "apps",
+                         "categories":  [
+                                            "apps",
+                                            "automation"
+                                        ],
+                         "featured":  true,
+                         "status":  "playable",
+                         "visibility":  "private",
+                         "year":  "2026",
+                         "accent":  "#10b981",
+                         "tech":  [
+                                      "C++",
+                                      "ESP32",
+                                      "PlatformIO",
+                                      "Spotify API",
+                                      "Jira API"
+                                  ],
+                         "highlights":  [
+                                            "Embedded C++ firmware using PlatformIO driving an ESP32 7-inch touchscreen display",
+                                            "Custom Wi-Fi API clients for Spotify (OAuth refresh token flow), synced lyrics, and Jira tasks",
+                                            "Live Glances PC telemetry alongside smart home controls for TV and room lighting"
+                                        ],
+                         "thumbnail":  "./media/esp32-dashboard-preview.svg",
+                         "thumbnailFit":  "cover",
+                         "screenshots":  [
+                                             {
+                                                 "caption":  "ESP32 7-inch touch dashboard overview: Spotify \u0026 lyrics, Jira tasks, Glances telemetry, and smart home controls",
+                                                 "frame":  "hardware",
+                                                 "src":  "./media/esp32-dashboard-preview.svg"
+                                             }
+                                         ],
+                         "interactive":  {
+                                             "controlsHint":  "Tap Spotify, Jira Tasks, Glances, or Smart Home on the simulated 7-inch ESP32 deck",
+                                             "url":  "./demos/esp32-dashboard-sim/index.html",
+                                             "aspectRatio":  "16/10",
+                                             "type":  "iframe",
+                                             "launchLabel":  "Try 7-Inch Dashboard Sim"
+                                         },
+                         "links":  {
+                                       "repo":  "https://github.com/GalSasson6/IOT"
+                                   },
+                         "oledText":  "MOD-07 ESP32 DECK // C++ 7-INCH"
+                     },
+                     {
+                         "id":  "micha-follower",
+                         "code":  "MOD-08",
+                         "order":  8,
+                         "title":  "Micha.Stocks Monitor",
+                         "tagline":  "Automated YouTube market video analyzer and Hebrew Telegram alert service.",
+                         "summary":  "Self-hosted Python and Docker service that monitors the @Micha.Stocks YouTube feed, analyzes new uploads with Gemini (falling back to Hebrew auto-captions and rotating API keys automatically), computes technical indicator scores via yfinance, stores 90-day mention history in SQLite, and sends structured Hebrew Telegram summaries with video timestamps.",
+                         "category":  "ai",
+                         "categories":  [
+                                            "ai",
+                                            "automation"
+                                        ],
+                         "featured":  false,
+                         "status":  "live",
+                         "visibility":  "public",
+                         "year":  "2026",
+                         "accent":  "#34d399",
+                         "tech":  [
+                                      "Python",
+                                      "Gemini AI",
+                                      "SQLite",
+                                      "Telegram Bot API",
+                                      "Docker"
+                                  ],
+                         "highlights":  [
+                                            "Monitors YouTube uploads continuously with Gemini extraction and Hebrew caption fallback",
+                                            "Scores mentioned tickers using yfinance technical indicators and 90-day SQLite mention history",
+                                            "Sends structured Hebrew Telegram summaries with direct video timestamps"
+                                        ],
+                         "thumbnail":  "./media/micha-telegram-1.jpg",
+                         "thumbnailFit":  "contain",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/micha-telegram-1.jpg",
+                                                 "caption":  "Telegram summary with market tone, NVDA and SPX scores, price levels, and 90-day history",
+                                                 "frame":  "phone"
+                                             },
+                                             {
+                                                 "src":  "./media/micha-telegram-2.jpg",
+                                                 "caption":  "QQQ, TSLA, and BTC-USD breakdowns with YouTube preview",
+                                                 "frame":  "phone"
+                                             }
+                                         ],
+                         "links":  {
+                                       "repo":  "https://github.com/GalSasson6/micha_follower"
+                                   },
+                         "oledText":  "MOD-08 MICHA.STOCKS // PYTHON"
+                     },
+                     {
+                         "id":  "windreport",
+                         "code":  "MOD-09",
+                         "order":  9,
+                         "title":  "WindReport",
+                         "tagline":  "Multi-model kitesurfing forecast engine and PNG chart Telegram bot.",
+                         "summary":  "Node.js service that evaluates six-day multi-model Windguru forecasts for Beit Yannai and Haifa and sends alerts only when sustained wind exceeds 12 knots with high model agreement. Renders weekly forecast digests on the fly as PNG charts via resvg showing wind speeds, gusts, direction, and confidence bands in local time.",
+                         "category":  "automation",
+                         "categories":  [
+                                            "automation"
+                                        ],
+                         "featured":  true,
+                         "status":  "live",
+                         "visibility":  "private",
+                         "year":  "2026",
+                         "accent":  "#22d3ee",
+                         "tech":  [
+                                      "Node.js",
+                                      "resvg",
+                                      "Telegram Bot API",
+                                      "Docker"
+                                  ],
+                         "highlights":  [
+                                            "6-day multi-model Windguru consensus filter for Beit Yannai and Haifa (\u003e12 knots)",
+                                            "Renders PNG weekly wind charts server-side with @resvg/resvg-js",
+                                            "Stays silent on flat days and alerts only when a rideable wind window appears"
+                                        ],
+                         "thumbnail":  "./media/windreport.png",
+                         "thumbnailFit":  "contain",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/windreport.png",
+                                                 "caption":  "Server-rendered PNG weekly wind digest with gusts, direction, and confidence bands",
+                                                 "frame":  "browser"
+                                             },
+                                             {
+                                                 "src":  "./media/windreport-telegram.jpg",
+                                                 "caption":  "Telegram alert delivery with rendered PNG outlook and wind-window summary",
+                                                 "frame":  "phone"
+                                             }
+                                         ],
+                         "oledText":  "MOD-09 WINDREPORT // NODE.JS"
+                     },
+                     {
+                         "id":  "fastexplorer",
+                         "code":  "MOD-10",
+                         "order":  10,
+                         "title":  "FastExplorer",
+                         "tagline":  "Native Windows 10/11 C#/Win32 File Explorer replacement — 6–11× faster on 100k files.",
+                         "summary":  "Native Windows File Explorer replacement written in C# with direct Win32 filesystem APIs to remove UI lag in large directories. In 100,000-file benchmarks, it enumerates and renders in 327 ms compared to 3,637 ms in stock Windows File Explorer (11.1× faster).",
+                         "category":  "apps",
+                         "categories":  [
+                                            "apps"
+                                        ],
+                         "featured":  true,
+                         "status":  "playable",
+                         "visibility":  "private",
+                         "year":  "2026",
+                         "accent":  "#38bdf8",
+                         "tech":  [
+                                      "C#",
+                                      "Win32",
+                                      "Windows 11"
+                                  ],
+                         "highlights":  [
+                                            "6–11× faster directory loading than stock Windows Explorer (327 ms vs. 3,637 ms on 100k files)",
+                                            "Direct Win32 filesystem enumeration paired with virtualized list rendering",
+                                            "Built for native Windows 10/11 performance on directories with hundreds of thousands of files"
+                                        ],
+                         "thumbnail":  "./media/fastexplorer-preview.svg",
+                         "thumbnailFit":  "cover",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/fastexplorer-preview.svg",
+                                                 "caption":  "100,000-file benchmark comparison: 327 ms vs. 3,637 ms (11.1× faster than Windows Explorer)",
+                                                 "frame":  "browser"
+                                             }
+                                         ],
+                         "interactive":  {
+                                             "type":  "iframe",
+                                             "url":  "./demos/fastexplorer-bench/index.html",
+                                             "aspectRatio":  "16/10",
+                                             "controlsHint":  "Pick 25k / 100k / 250k files and click \u0027Run Race\u0027 to compare load latency",
+                                             "launchLabel":  "Run Benchmark Comparison"
+                                         },
+                         "oledText":  "MOD-10 FASTEXPLORER // WIN32"
+                     },
+                     {
+                         "id":  "workout-camera",
+                         "code":  "MOD-11",
+                         "order":  11,
+                         "title":  "Workout Camera",
+                         "tagline":  "Client-side MediaPipe Pose workout games and real-time plank form coach.",
+                         "summary":  "Browser-based computer-vision fitness app running MediaPipe Pose locally over WebRTC with no backend. Push-ups drive Boss Fight and Flappy Bird mini-games, while the side-view Plank Coach tracks shoulder–hip–ankle alignment against calibrated 178°–192° bands, draws live posture overlays, and pauses the timer whenever form breaks.",
+                         "category":  "games",
+                         "categories":  [
+                                            "games",
+                                            "ai"
+                                        ],
+                         "featured":  true,
+                         "status":  "live",
+                         "visibility":  "private",
+                         "year":  "2026",
+                         "accent":  "#10b981",
+                         "tech":  [
+                                      "MediaPipe Pose",
+                                      "JavaScript",
+                                      "HTML5 Canvas",
+                                      "WebRTC"
+                                  ],
+                         "highlights":  [
+                                            "On-device pose estimation via MediaPipe Pose and WebRTC with zero server latency",
+                                            "Push-up controlled Boss Fight and Flappy Bird modes rendered on HTML5 Canvas",
+                                            "Side-view Plank Coach checks 178°–192° body alignment and pauses the timer on form break"
+                                        ],
+                         "thumbnail":  "./media/workout-camera.png",
+                         "thumbnailFit":  "cover",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/workout-camera.png",
+                                                 "caption":  "Mode selector: Push-Up Boss Fight, Flappy Bird, and Plank Coach",
+                                                 "frame":  "browser"
+                                             }
+                                         ],
+                         "oledText":  "MOD-11 WORKOUT CAM // MEDIAPIPE"
+                     },
+                     {
+                         "id":  "yad2-enlister",
+                         "code":  "MOD-12",
+                         "order":  12,
+                         "title":  "Yad2 Enlister",
+                         "tagline":  "Mobile photo-to-listing automation server using Gemini and Playwright.",
+                         "summary":  "Self-hosted Node.js tool for posting classified ads from a phone without browser extensions. Gemini identifies the photographed item, checks local web pricing, and generates an editable Hebrew draft; a server-side Playwright Chromium instance fills out the Yad2 form and streams back a phone-sized interactive preview for login, edits, and publishing.",
+                         "category":  "ai",
+                         "categories":  [
+                                            "ai",
+                                            "automation"
+                                        ],
+                         "featured":  false,
+                         "status":  "live",
+                         "visibility":  "local",
+                         "year":  "2026",
+                         "accent":  "#f59e0b",
+                         "tech":  [
+                                      "Node.js",
+                                      "Playwright",
+                                      "Gemini AI",
+                                      "Docker"
+                                  ],
+                         "highlights":  [
+                                            "Phone photo upload → Gemini item identification and local web pricing → editable Hebrew draft",
+                                            "Server-side Playwright Chromium form autofill with persistent browser cookies",
+                                            "Interactive phone-sized remote preview for login and final review with no browser extension"
+                                        ],
+                         "thumbnail":  "./media/yad2-enlister.png",
+                         "thumbnailFit":  "contain",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/yad2-enlister.png",
+                                                 "caption":  "Mobile Hebrew photo upload, pricing estimate, and listing draft UI",
+                                                 "frame":  "phone"
+                                             }
+                                         ],
+                         "oledText":  "MOD-12 YAD2 ENLISTER // NODE.JS"
+                     },
+                     {
+                         "id":  "yad2-car-alerts",
+                         "code":  "MOD-13",
+                         "order":  13,
+                         "title":  "Yad2 Car Alerts",
+                         "tagline":  "Hourly Yad2 vehicle scanner and peer-group deal grader for Telegram.",
+                         "summary":  "Dockerized Python and Playwright service that checks Yad2 hourly for Chevrolet Savana and Suzuki Jimny listings, enriches each ad with mileage, ownership history, and seller details, and grades asking prices against comparable listings by year, engine, and mileage. Listings scoring 85/100 or above trigger Telegram photo alerts with an A–F grade, expected price, confidence score, and direct listing link, backed by an optional noVNC browser inside Docker.",
+                         "category":  "automation",
+                         "categories":  [
+                                            "automation"
+                                        ],
+                         "featured":  false,
+                         "status":  "live",
+                         "visibility":  "local",
+                         "year":  "2026",
+                         "accent":  "#fb923c",
+                         "tech":  [
+                                      "Python",
+                                      "Playwright",
+                                      "Docker",
+                                      "Telegram Bot API"
+                                  ],
+                         "highlights":  [
+                                            "Hourly Yad2 scraping enriched with mileage, hand count, and full seller details",
+                                            "Peer-group deal grader comparing asking price to expected market value (A–F grade + confidence)",
+                                            "Telegram photo alerts for 85+/100 listings with optional Docker noVNC browser verification"
+                                        ],
+                         "thumbnail":  "./media/yad2-cars-2.jpg",
+                         "thumbnailFit":  "contain",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/yad2-cars-2.jpg",
+                                                 "caption":  "2025 Suzuki Jimny GLX graded 91.0/100 (Grade A) with asking price vs. expected value",
+                                                 "frame":  "phone"
+                                             },
+                                             {
+                                                 "src":  "./media/yad2-cars-1.jpg",
+                                                 "caption":  "2011 Chevrolet Savana graded 93.6/100 (Grade A) with 96% confidence and direct Yad2 link",
+                                                 "frame":  "phone"
+                                             }
+                                         ],
+                         "oledText":  "MOD-13 CAR ALERTS // PLAYWRIGHT"
+                     },
+                     {
+                         "id":  "polydeals",
+                         "code":  "MOD-14",
+                         "order":  14,
+                         "title":  "PolyDeals (PolySpike Alerts)",
+                         "tagline":  "Real-time Polymarket volume-spike and whale-trade Telegram alert bot.",
+                         "summary":  "Dockerized Python monitoring service that tracks 24-hour Polymarket volume snapshots and Polywhaler whale trades. Sends Telegram alerts with market context and direct links whenever a market crosses configured volume-velocity or whale-size thresholds.",
+                         "category":  "automation",
+                         "categories":  [
+                                            "automation"
+                                        ],
+                         "featured":  false,
+                         "status":  "playable",
+                         "visibility":  "private",
+                         "year":  "2026",
+                         "accent":  "#f59e0b",
+                         "tech":  [
+                                      "Python",
+                                      "Telegram Bot API",
+                                      "Docker",
+                                      "Polymarket API"
+                                  ],
+                         "highlights":  [
+                                            "Rate-based 24-hour volume spike detector with configurable category and velocity thresholds",
+                                            "Polywhaler listener tracking large whale order fills in real time",
+                                            "Containerized with Docker for continuous low-footprint deployment on Raspberry Pi or VPS"
+                                        ],
+                         "thumbnail":  "./media/polydeals-preview.svg",
+                         "thumbnailFit":  "cover",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/polydeals-preview.svg",
+                                                 "caption":  "24-hour volume velocity spike detection and Polywhaler Telegram alert flow",
+                                                 "frame":  "browser"
+                                             }
+                                         ],
+                         "interactive":  {
+                                             "type":  "iframe",
+                                             "url":  "./demos/polydeals-sim/index.html",
+                                             "aspectRatio":  "16/10",
+                                             "controlsHint":  "Adjust the spike threshold slider or click \u0027Inject Whale Trade\u0027 to preview alert output",
+                                             "launchLabel":  "Open Alert Feed Simulator"
+                                         },
+                         "oledText":  "MOD-14 POLYDEALS // PYTHON"
+                     },
+                     {
+                         "id":  "examfinder",
+                         "code":  "MOD-15",
+                         "order":  15,
+                         "title":  "ExamFinder (FileScanner v2)",
+                         "tagline":  "Automated past-exam PDF crawler, Gemini topic classifier, and per-topic question cropper.",
+                         "summary":  "Windows Python pipeline that turns unsorted university course folders into organized exam-prep packs. Crawls synced directories and .lnk shortcuts via pywin32, deduplicates exams by year without modifying originals, classifies questions against a course syllabus using Gemini (with key rotation), exports filterable Excel trackers via openpyxl, and uses PyMuPDF to detect Hebrew/English question headers and crop per-topic question images.",
+                         "category":  "ai",
+                         "categories":  [
+                                            "ai",
+                                            "automation"
+                                        ],
+                         "featured":  false,
+                         "status":  "live",
+                         "visibility":  "public",
+                         "year":  "2026",
+                         "accent":  "#818cf8",
+                         "tech":  [
+                                      "Python",
+                                      "PyMuPDF",
+                                      "Gemini AI",
+                                      "openpyxl",
+                                      "pywin32"
+                                  ],
+                         "highlights":  [
+                                            "Crawls synced folders and Windows .lnk shortcuts (pywin32), deduplicating exams by year non-destructively",
+                                            "Classifies questions against a custom syllabus via Gemini (multi-key rotation) and exports Excel trackers",
+                                            "Detects Hebrew/English question headers with PyMuPDF (fitz) to crop per-topic study images"
+                                        ],
+                         "thumbnail":  "./media/examfinder-preview.svg",
+                         "thumbnailFit":  "cover",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/examfinder-preview.svg",
+                                                 "caption":  "4-stage pipeline: Crawl \u0026 Dedup → Gemini Syllabus Classifier → Excel Index → PyMuPDF Topic Crops",
+                                                 "frame":  "browser"
+                                             }
+                                         ],
+                         "links":  {
+                                       "repo":  "https://github.com/GalSasson6/ExamFinder"
+                                   },
+                         "oledText":  "MOD-15 EXAMFINDER // PYMUPDF"
+                     }
+                 ]
+}

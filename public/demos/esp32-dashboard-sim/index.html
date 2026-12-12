@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESP32 7-Inch Smart Desk Dashboard Simulator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #0e1726 0%, #05080d 78%);
+      color: #f1f5f9;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px;
+    }
+    .bezel {
+      width: min(640px, 100%);
+      background: linear-gradient(180deg, #161d2b 0%, #0c1018 100%);
+      border: 3px solid #2a3548;
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.7);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .bar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: #94a3b8; padding: 0 4px;
+    }
+    .dot {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: #10b981; box-shadow: 0 0 8px #10b981; margin-right: 6px;
+    }
+    .screen {
+      background: #05080f;
+      border: 1.5px solid #1e293b;
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 225px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .nav {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    .tab {
+      cursor: pointer; padding: 9px 6px; border-radius: 9px;
+      font: inherit; font-size: 11px; font-weight: 700;
+      background: #101725; color: #94a3b8; border: 1px solid rgba(148,163,184,0.2);
+      transition: all 0.14s ease;
+    }
+    .tab.active {
+      background: rgba(16,185,129,0.16); color: #10b981; border-color: #10b981;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .meter-bg { flex: 1; height: 12px; border-radius: 6px; background: #1e293b; overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 6px; transition: width 0.4s ease; }
+    .ctrl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .toggle-card {
+      cursor: pointer; padding: 14px; border-radius: 10px;
+      background: #0d1422; border: 1px solid rgba(148,163,184,0.22);
+      text-align: left; font: inherit; color: #e2e8f0;
+    }
+    .toggle-card.on {
+      background: rgba(245,158,11,0.14); border-color: #f59e0b; color: #fde68a;
+    }
+    .jira-item {
+      padding: 9px 11px; border-radius: 8px; background: #0d1422;
+      border-left: 3px solid #38bdf8; font-size: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer;
+    }
+    .jira-item.done { border-left-color: #10b981; opacity: 0.6; text-decoration: line-through; }
+  </style>
+</head>
+<body>
+  <div class="bezel">
+    <div class="bar">
+      <div><span class="dot"></span>ESP32 7&quot; TOUCH // PLATFORMIO C++</div>
+      <div id="clk">--:--:-- · WI-FI OK</div>
+    </div>
+    <div class="screen" id="screen"></div>
+    <div class="nav">
+      <button class="tab active" data-t="spotify">Spotify</button>
+      <button class="tab" data-t="jira">Jira Tasks</button>
+      <button class="tab" data-t="glances">Glances</button>
+      <button class="tab" data-t="home">Smart Home</button>
+    </div>
+  </div>
+
+  <script>
+    let tab = 'spotify';
+    let playing = true;
+    let prog = 48;
+    const homeState = { deskLamp: true, roomLights: false, tvPower: true, nightMode: false };
+    const jira = [
+      { key: 'SYS-42', text: 'Spotify OAuth refresh token flow', done: false },
+      { key: 'API-19', text: 'Glances LAN telemetry polling', done: true },
+      { key: 'IOT-11', text: 'Smart TV & lighting toggle API', done: false }
+    ];
+
+    const screen = document.getElementById('screen');
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        tab = btn.dataset.t;
+        render();
+      });
+    });
+
+    function render() {
+      document.getElementById('clk').textContent = new Date().toTimeString().slice(0, 8) + ' · WI-FI OK';
+
+      if (tab === 'spotify') {
+        const lines = [
+          'City lights fade on the coast',
+          'Chasing neon across the open sea',
+          'Every signal pulls us home'
+        ];
+        const curLine = lines[Math.floor((prog / 18) % lines.length)];
+        screen.innerHTML = `
+          <div style="color:#10b981;font-size:11px;font-weight:700">SPOTIFY API // OAUTH REFRESH TOKEN · SYNCED LYRICS</div>
+          <div class="row">
+            <div>
+              <div style="font-size:19px;font-weight:700">Midnight Horizon</div>
+              <div style="font-size:12px;color:#94a3b8;margin-top:2px">Neon Harbor · Playing on Desk Speakers</div>
+            </div>
+            <button id="pp" style="cursor:pointer;padding:8px 14px;border-radius:8px;border:none;background:#10b981;color:#03150f;font:inherit;font-weight:700">${playing ? 'Pause' : 'Play'}</button>
+          </div>
+          <div style="padding:10px 12px;border-radius:9px;background:#0b1220;border:1px solid rgba(16,185,129,0.3);font-size:14px;color:#e2e8f0">♪ ${curLine}</div>
+          <div class="meter-bg"><div class="meter-fill" style="width:${prog}%;background:#10b981"></div></div>
+        `;
+        document.getElementById('pp').onclick = () => { playing = !playing; render(); };
+      } else if (tab === 'jira') {
+        screen.innerHTML = `
+          <div style="color:#38bdf8;font-size:11px;font-weight:700">JIRA API // ACTIVE TASKS (CLICK TO TOGGLE STATUS)</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${jira.map((j, i) => `
+              <div class="jira-item ${j.done ? 'done' : ''}" data-i="${i}">
+                <span><strong style="color:#38bdf8">${j.key}</strong> · ${j.text}</span>
+                <span style="font-size:10px;color:${j.done ? '#10b981' : '#f59e0b'}">${j.done ? 'DONE' : 'IN PROGRESS'}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div style="font-size:10.5px;color:#64748b">Synced over Wi-Fi REST API directly on ESP32</div>
+        `;
+        screen.querySelectorAll('.jira-item').forEach((el) => {
+          el.onclick = () => { const i = Number(el.dataset.i); jira[i].done = !jira[i].done; render(); };
+        });
+      } else if (tab === 'glances') {
+        const cpu = 28 + Math.round(Math.sin(prog * 0.25) * 14);
+        const gpu = 42 + Math.round(Math.cos(prog * 0.18) * 16);
+        const ram = 61;
+        screen.innerHTML = `
+          <div style="color:#a78bfa;font-size:11px;font-weight:700">GLANCES SERVER MONITOR // LIVE SYSTEM TELEMETRY</div>
+          <div class="row"><span style="width:74px;font-size:12px">CPU ${cpu}%</span><div class="meter-bg"><div class="meter-fill" style="width:${cpu}%;background:#22d3ee"></div></div></div>
+          <div class="row"><span style="width:74px;font-size:12px">GPU ${gpu}%</span><div class="meter-bg"><div class="meter-fill" style="width:${gpu}%;background:#a78bfa"></div></div></div>
+          <div class="row"><span style="width:74px;font-size:12px">RAM ${ram}%</span><div class="meter-bg"><div class="meter-fill" style="width:${ram}%;background:#10b981"></div></div></div>
+          <div style="font-size:10.5px;color:#64748b">Polling local Glances HTTP endpoint every 3s</div>
+        `;
+      } else {
+        screen.innerHTML = `
+          <div style="color:#f59e0b;font-size:11px;font-weight:700">SMART HOME // TV &amp; LIGHTING CONTROLS (TAP TO TOGGLE)</div>
+          <div class="ctrl-grid">
+            <button class="toggle-card ${homeState.deskLamp ? 'on' : ''}" data-k="deskLamp"><div>Desk LED Strip</div><div style="font-size:10.5px;opacity:.75;margin-top:4px">${homeState.deskLamp ? 'ON · 80%' : 'OFF'}</div></button>
+            <button class="toggle-card ${homeState.roomLights ? 'on' : ''}" data-k="roomLights"><div>Ceiling Lights</div><div style="font-size:10.5px;opacity:.75;margin-top:4px">${homeState.roomLights ? 'ON · Warm' : 'OFF'}</div></button>
+            <button class="toggle-card ${homeState.tvPower ? 'on' : ''}" data-k="tvPower"><div>Living Room TV</div><div style="font-size:10.5px;opacity:.75;margin-top:4px">${homeState.tvPower ? 'ON · HDMI 2' : 'STANDBY'}</div></button>
+            <button class="toggle-card ${homeState.nightMode ? 'on' : ''}" data-k="nightMode"><div>Display Night Dim</div><div style="font-size:10.5px;opacity:.75;margin-top:4px">${homeState.nightMode ? 'ACTIVE' : 'OFF'}</div></button>
+          </div>
+        `;
+        screen.querySelectorAll('.toggle-card').forEach((el) => {
+          el.onclick = () => { const k = el.dataset.k; homeState[k] = !homeState[k]; render(); };
+        });
+      }
+    }
+
+    setInterval(() => {
+      if (playing) prog = (prog + 2) % 100;
+      render();
+    }, 1000);
+    render();
+  </script>
+</body>
+</html>

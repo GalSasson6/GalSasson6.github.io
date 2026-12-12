@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolyDeals // Live Spike & Whale Simulator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #070a10; color: #f1f5f9;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .top {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: #0d1320; border: 1px solid rgba(245,158,11,0.35); border-radius: 10px; padding: 10px 12px;
+      font-size: 11px;
+    }
+    .slider-wrap { display: flex; align-items: center; gap: 8px; color: #f59e0b; }
+    input[type="range"] { accent-color: #f59e0b; }
+    .btn {
+      cursor: pointer; padding: 6px 10px; border-radius: 7px; font: inherit; font-size: 11px; font-weight: 700;
+      background: rgba(245,158,11,0.16); color: #f59e0b; border: 1px solid rgba(245,158,11,0.45);
+    }
+    .btn:hover { background: #f59e0b; color: #0b0f18; }
+    .feed {
+      flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+    }
+    .alert {
+      background: #0d1422; border-left: 3px solid #22d3ee; border-radius: 8px;
+      padding: 10px 12px; font-size: 11.5px; display: flex; justify-content: space-between; gap: 10px;
+      animation: fadeIn 0.25s ease;
+    }
+    .alert.spike { border-left-color: #f59e0b; background: rgba(245,158,11,0.08); }
+    .alert.whale { border-left-color: #10b981; background: rgba(16,185,129,0.08); }
+    .tag { font-weight: 700; font-size: 10.5px; margin-bottom: 3px; }
+    .dim { color: #94a3b8; font-size: 10.5px; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div style="color:#10b981">● POLYMARKET STREAM // TELEGRAM BOT SIM</div>
+    <div class="slider-wrap">
+      <span>SPIKE THRESHOLD:</span>
+      <input type="range" id="thresh" min="50" max="250" step="25" value="125" />
+      <strong id="threshVal">+125%</strong>
+    </div>
+    <button class="btn" id="whaleBtn">Inject Whale Trade</button>
+  </div>
+  <div class="feed" id="feed"></div>
+
+  <script>
+    const markets = [
+      { name: 'Fed Rate Cut in Next FOMC?', cat: 'MACRO', odds: '42% → 56%' },
+      { name: 'BTC Above $120K This Quarter?', cat: 'CRYPTO', odds: '31% → 44%' },
+      { name: 'Next SpaceX Starship Orbital Catch?', cat: 'TECH', odds: '61% → 73%' },
+      { name: 'US Elections Senate Control', cat: 'POLITICS', odds: '49% → 58%' }
+    ];
+    const feed = document.getElementById('feed');
+    const thresh = document.getElementById('thresh');
+    const threshVal = document.getElementById('threshVal');
+
+    thresh.addEventListener('input', () => { threshVal.textContent = `+${thresh.value}%`; });
+
+    function pushAlert(kind) {
+      const m = markets[Math.floor(Math.random() * markets.length)];
+      const pct = kind === 'spike' ? Number(thresh.value) + Math.floor(Math.random() * 140) : null;
+      const usd = (45 + Math.floor(Math.random() * 180)) * 1000;
+      const now = new Date().toTimeString().slice(0, 8);
+      const div = document.createElement('div');
+      div.className = `alert ${kind}`;
+      div.innerHTML = kind === 'spike'
+        ? `<div><div class="tag" style="color:#f59e0b">⚡ VOLUME SPIKE (+${pct}%) // ${m.cat}</div><div>${m.name}</div><div class="dim">24h velocity surge · +$${usd.toLocaleString()} · Odds ${m.odds}</div></div><div class="dim">${now}</div>`
+        : `<div><div class="tag" style="color:#10b981">🐋 POLYWHALER ALERT // ${m.cat}</div><div>${m.name}</div><div class="dim">$${usd.toLocaleString()} YES order filled · Telegram alert sent</div></div><div class="dim">${now}</div>`;
+      feed.prepend(div);
+      while (feed.children.length > 7) feed.removeChild(feed.lastChild);
+    }
+
+    document.getElementById('whaleBtn').addEventListener('click', () => pushAlert('whale'));
+    pushAlert('spike');
+    pushAlert('whale');
+    setInterval(() => pushAlert(Math.random() > 0.45 ? 'spike' : 'whale'), 3600);
+  </script>
+</body>
+</html>
