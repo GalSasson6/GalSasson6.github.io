@@ -38,58 +38,9 @@
                    ],
     "projects":  [
                      {
-                         "id":  "triagepilot",
+                         "id":  "boatgame",
                          "code":  "MOD-01",
                          "order":  1,
-                         "title":  "TriagePilot AI",
-                         "tagline":  "Groups related alerts into incidents and suggests what to check first.",
-                         "summary":  "Built a Python service that monitors application logs and accepts alerts through FastAPI webhooks. It groups recurring errors by service and redacts sensitive data before sending evidence to a language model. Each report explains the likely cause, describes the impact, and gives the on-call engineer a step-by-step runbook.",
-                         "category":  "ai",
-                         "categories":  [
-                                            "ai",
-                                            "automation"
-                                        ],
-                         "status":  "live",
-                         "visibility":  "public",
-                         "year":  "2026",
-                         "accent":  "#2dd4bf",
-                         "tech":  [
-                                      "Python",
-                                      "FastAPI",
-                                      "Docker",
-                                      "SQLite",
-                                      "Gemini AI",
-                                      "Jira API"
-                                  ],
-                         "highlights":  [
-                                            "Grouped 22 anomalies from 26 sample events into 5 incidents in an offline demo",
-                                            "Matched similar log messages across changing request IDs and used SQLite to suppress repeat alerts",
-                                            "Formatted incident reports for Slack, Discord, Microsoft Teams, and Jira"
-                                        ],
-                         "thumbnail":  "./media/triagepilot-preview.svg",
-                         "thumbnailFit":  "cover",
-                         "screenshots":  [
-                                             {
-                                                 "src":  "./media/triagepilot-preview.svg",
-                                                 "caption":  "Offline demo with 24 log entries and 2 alerts. Seven checkout errors formed a single incident involving the PostgreSQL connection pool.",
-                                                 "frame":  "wide"
-                                             }
-                                         ],
-                         "links":  {
-                                       "repo":  "https://github.com/GalSasson6/triagepilot"
-                                   },
-                         "mentions":  [
-                                          {
-                                              "label":  "Sample Report",
-                                              "url":  "https://github.com/GalSasson6/triagepilot/blob/main/samples/outputs/cli_report.txt"
-                                          }
-                                      ],
-                         "oledText":  "MOD-01 TRIAGEPILOT // FASTAPI"
-                     },
-                     {
-                         "id":  "boatgame",
-                         "code":  "MOD-02",
-                         "order":  2,
                          "title":  "BoatGame",
                          "tagline":  "Modular boat building and island exploration game built in Unity 6.",
                          "summary":  "Build custom boats and amphibious vehicles block-by-block in a floating garage, sail across an archipelago, and collect resources for upgrades. Uses custom multi-point buoyancy physics (AddForceAtPosition) that recalculates mass, center of mass, and stability live as blocks are added or removed, paired with a swimming/crouching character controller and automated tests.",
@@ -136,12 +87,12 @@
                                                  "frame":  "wide"
                                              }
                                          ],
-                         "oledText":  "MOD-02 BOATGAME // UNITY 6"
+                         "oledText":  "MOD-01 BOATGAME // UNITY 6"
                      },
                      {
                          "id":  "drift-city",
-                         "code":  "MOD-03",
-                         "order":  3,
+                         "code":  "MOD-02",
+                         "order":  2,
                          "title":  "Drift City 3D",
                          "tagline":  "Browser-based 3D top-down driving and drifting game built with Three.js.",
                          "summary":  "Top-down driving game set in an endless procedurally generated city, modeled on the handling of Absolute Drift. Uses a decoupled bicycle-model drift physics engine with adjustable handling, AI rival races, police chases, online multiplayer, an in-game shop with unlockable drift trails, airport departures to a tropical island map, and headless Node simulation scripts for tuning handling, traffic, chases, and races.",
@@ -198,12 +149,12 @@
                                               "url":  "https://www.linkedin.com/feed/update/urn:li:activity:7513515283332911104/"
                                           }
                                       ],
-                         "oledText":  "MOD-03 DRIFT CITY // THREE.JS"
+                         "oledText":  "MOD-02 DRIFT CITY // THREE.JS"
                      },
                      {
                          "id":  "nourish",
-                         "code":  "MOD-04",
-                         "order":  4,
+                         "code":  "MOD-03",
+                         "order":  3,
                          "title":  "Nourish",
                          "tagline":  "Meal and progress-photo tracker for Web and native SwiftUI iOS.",
                          "summary":  "Mobile-first nutrition tracker using Gemini to estimate calories and macros from meal photos or text and sort progress photos by pose, with every AI estimate editable before saving. Built both as a React/TypeScript web app (with multi-key Gemini rotation and USDA FoodData Central lookup) and a native SwiftUI iOS port compiled on Linux via xtool, including Keychain storage and home-screen calorie widgets.",
@@ -246,7 +197,56 @@
                          "links":  {
                                        "repo":  "https://github.com/GalSasson6/nourish"
                                    },
-                         "oledText":  "MOD-04 NOURISH // WEB + iOS"
+                         "oledText":  "MOD-03 NOURISH // WEB + iOS"
+                     },
+                     {
+                         "id":  "triagepilot",
+                         "code":  "MOD-04",
+                         "order":  4,
+                         "title":  "TriagePilot AI",
+                         "tagline":  "Groups related alerts into incidents and suggests what to check first.",
+                         "summary":  "Built a Python service that monitors application logs and accepts alerts through FastAPI webhooks. It groups recurring errors by service and redacts sensitive data before sending evidence to a language model. Each report explains the likely cause, describes the impact, and gives the on-call engineer a step-by-step runbook.",
+                         "category":  "ai",
+                         "categories":  [
+                                            "ai",
+                                            "automation"
+                                        ],
+                         "status":  "live",
+                         "visibility":  "public",
+                         "year":  "2026",
+                         "accent":  "#2dd4bf",
+                         "tech":  [
+                                      "Python",
+                                      "FastAPI",
+                                      "Docker",
+                                      "SQLite",
+                                      "Gemini AI",
+                                      "Jira API"
+                                  ],
+                         "highlights":  [
+                                            "Grouped 22 anomalies from 26 sample events into 5 incidents in an offline demo",
+                                            "Matched similar log messages across changing request IDs and used SQLite to suppress repeat alerts",
+                                            "Formatted incident reports for Slack, Discord, Microsoft Teams, and Jira"
+                                        ],
+                         "thumbnail":  "./media/triagepilot-preview.svg",
+                         "thumbnailFit":  "cover",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/triagepilot-preview.svg",
+                                                 "caption":  "Offline demo with 24 log entries and 2 alerts. Seven checkout errors formed a single incident involving the PostgreSQL connection pool.",
+                                                 "frame":  "wide"
+                                             }
+                                         ],
+                         "links":  {
+                                       "repo":  "https://github.com/GalSasson6/triagepilot"
+                                   },
+                         "mentions":  [
+                                          {
+                                              "label":  "Sample Report",
+                                              "url":  "https://github.com/GalSasson6/triagepilot/blob/main/samples/outputs/cli_report.txt"
+                                          }
+                                      ],
+                         "oledText":  "MOD-04 TRIAGEPILOT // FASTAPI"
                      },
                      {
                          "id":  "mind-map",
