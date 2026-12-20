@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Arial, sans-serif">
+  <title>TriagePilot AI · Offline demo</title>
+  <desc>22 anomalies grouped into five incidents. Two database pool incidents with seven and one events, five memory errors, four TLS errors and five authentication errors.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#8dcaff" stroke-opacity=".08"/>
+    </pattern>
+    <linearGradient id="back" x2="1" y2=".7">
+      <stop stop-color="#0b2029"/>
+      <stop offset="1" stop-color="#080e1b"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#back)"/>
+  <rect width="960" height="540" fill="url(#grid)"/>
+  <g fill="#f1f5f9" font-size="49" font-weight="bold">
+    <text x="62" y="106">22 anomalies</text>
+    <path d="M422 89H508 M488 69L508 89L488 109" fill="none" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="552" y="106">5 incidents</text>
+  </g>
+  <path d="M65 134H894" stroke="#2d4355" stroke-width="2"/>
+  <g color="#2dd4bf">
+    <path stroke="currentColor" stroke-width="3" opacity=".82" fill="none"
+      d="M76 168 H168 C338 168 340 180 516 180 H574
+         M76 182 H168 C338 182 340 180 516 180 H574
+         M76 196 H168 C338 196 340 180 516 180 H574
+         M76 210 H168 C338 210 340 180 516 180 H574
+         M76 224 H168 C338 224 340 180 516 180 H574
+         M76 238 H168 C338 238 340 180 516 180 H574
+         M76 252 H168 C338 252 340 180 516 180 H574"/>
+    <g fill="currentColor">
+      <circle cx="76" cy="168" r="5"/>
+      <circle cx="76" cy="182" r="5"/>
+      <circle cx="76" cy="196" r="5"/>
+      <circle cx="76" cy="210" r="5"/>
+      <circle cx="76" cy="224" r="5"/>
+      <circle cx="76" cy="238" r="5"/>
+      <circle cx="76" cy="252" r="5"/>
+      <circle cx="574" cy="180" r="23" opacity=".13"/>
+      <circle cx="574" cy="180" r="12"/>
+    </g>
+    <text x="622" y="190" font-size="32" fill="#ebf4ff">DB pool</text>
+    <text x="886" y="190" font-family="monospace" font-size="30" text-anchor="end" fill="currentColor">×7</text>
+  </g>
+  <g color="#69c7ff">
+    <path stroke="currentColor" stroke-width="3" opacity=".82" fill="none"
+      d="M76 266 H168 C338 266 340 247 516 247 H574
+         M76 280 H168 C338 280 340 247 516 247 H574
+         M76 294 H168 C338 294 340 247 516 247 H574
+         M76 308 H168 C338 308 340 247 516 247 H574
+         M76 322 H168 C338 322 340 247 516 247 H574"/>
+    <g fill="currentColor">
+      <circle cx="76" cy="266" r="5"/>
+      <circle cx="76" cy="280" r="5"/>
+      <circle cx="76" cy="294" r="5"/>
+      <circle cx="76" cy="308" r="5"/>
+      <circle cx="76" cy="322" r="5"/>
+      <circle cx="574" cy="247" r="23" opacity=".13"/>
+      <circle cx="574" cy="247" r="12"/>
+    </g>
+    <text x="622" y="257" font-size="32" fill="#ebf4ff">Memory</text>
+    <text x="886" y="257" font-family="monospace" font-size="30" text-anchor="end" fill="currentColor">×5</text>
+  </g>
+  <g color="#b49afd">
+    <path stroke="currentColor" stroke-width="3" opacity=".82" fill="none"
+      d="M76 336 H168 C338 336 340 314 516 314 H574
+         M76 350 H168 C338 350 340 314 516 314 H574
+         M76 364 H168 C338 364 340 314 516 314 H574
+         M76 378 H168 C338 378 340 314 516 314 H574"/>
+    <g fill="currentColor">
+      <circle cx="76" cy="336" r="5"/>
+      <circle cx="76" cy="350" r="5"/>
+      <circle cx="76" cy="364" r="5"/>
+      <circle cx="76" cy="378" r="5"/>
+      <circle cx="574" cy="314" r="23" opacity=".13"/>
+      <circle cx="574" cy="314" r="12"/>
+    </g>
+    <text x="622" y="324" font-size="32" fill="#ebf4ff">TLS</text>
+    <text x="886" y="324" font-family="monospace" font-size="30" text-anchor="end" fill="currentColor">×4</text>
+  </g>
+  <g color="#ffba69">
+    <path stroke="currentColor" stroke-width="3" opacity=".82" fill="none"
+      d="M76 392 H168 C338 392 340 381 516 381 H574"/>
+    <g fill="currentColor">
+      <circle cx="76" cy="392" r="5"/>
+      <circle cx="574" cy="381" r="23" opacity=".13"/>
+      <circle cx="574" cy="381" r="12"/>
+    </g>
+    <text x="622" y="391" font-size="32" fill="#ebf4ff">DB pool</text>
+    <text x="886" y="391" font-family="monospace" font-size="30" text-anchor="end" fill="currentColor">×1</text>
+  </g>
+  <g color="#fb839e">
+    <path stroke="currentColor" stroke-width="3" opacity=".82" fill="none"
+      d="M76 406 H168 C338 406 340 448 516 448 H574
+         M76 420 H168 C338 420 340 448 516 448 H574
+         M76 434 H168 C338 434 340 448 516 448 H574
+         M76 448 H168 C338 448 340 448 516 448 H574
+         M76 462 H168 C338 462 340 448 516 448 H574"/>
+    <g fill="currentColor">
+      <circle cx="76" cy="406" r="5"/>
+      <circle cx="76" cy="420" r="5"/>
+      <circle cx="76" cy="434" r="5"/>
+      <circle cx="76" cy="448" r="5"/>
+      <circle cx="76" cy="462" r="5"/>
+      <circle cx="574" cy="448" r="23" opacity=".13"/>
+      <circle cx="574" cy="448" r="12"/>
+    </g>
+    <text x="622" y="458" font-size="32" fill="#ebf4ff">Auth</text>
+    <text x="886" y="458" font-family="monospace" font-size="30" text-anchor="end" fill="currentColor">×5</text>
+  </g>
+  <text x="64" y="513" font-family="monospace" font-size="22" letter-spacing="2" fill="#98b6c6">OFFLINE DEMO  /  24 LOG ENTRIES + 2 ALERTS</text>
+</svg>

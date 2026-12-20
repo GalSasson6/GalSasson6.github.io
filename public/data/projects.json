@@ -7,7 +7,7 @@
                     "githubUrl":  "https://github.com/GalSasson6",
                     "linkedinUrl":  "https://www.linkedin.com/in/gal-sasson-b411513a1/",
                     "location":  "Be\u0027er Sheva \u0026 Central District",
-                    "statusText":  "15 PROJECTS // 6 INTERACTIVE"
+                    "statusText":  "16 PROJECTS // 6 INTERACTIVE"
                 },
     "categories":  [
                        {
@@ -38,9 +38,58 @@
                    ],
     "projects":  [
                      {
-                         "id":  "boatgame",
+                         "id":  "triagepilot",
                          "code":  "MOD-01",
                          "order":  1,
+                         "title":  "TriagePilot AI",
+                         "tagline":  "Groups related alerts into incidents and suggests what to check first.",
+                         "summary":  "Built a Python service that monitors application logs and accepts alerts through FastAPI webhooks. It groups recurring errors by service and redacts sensitive data before sending evidence to a language model. Each report explains the likely cause, describes the impact, and gives the on-call engineer a step-by-step runbook.",
+                         "category":  "ai",
+                         "categories":  [
+                                            "ai",
+                                            "automation"
+                                        ],
+                         "status":  "live",
+                         "visibility":  "public",
+                         "year":  "2026",
+                         "accent":  "#2dd4bf",
+                         "tech":  [
+                                      "Python",
+                                      "FastAPI",
+                                      "Docker",
+                                      "SQLite",
+                                      "Gemini AI",
+                                      "Jira API"
+                                  ],
+                         "highlights":  [
+                                            "Grouped 22 anomalies from 26 sample events into 5 incidents in an offline demo",
+                                            "Matched similar log messages across changing request IDs and used SQLite to suppress repeat alerts",
+                                            "Formatted incident reports for Slack, Discord, Microsoft Teams, and Jira"
+                                        ],
+                         "thumbnail":  "./media/triagepilot-preview.svg",
+                         "thumbnailFit":  "cover",
+                         "screenshots":  [
+                                             {
+                                                 "src":  "./media/triagepilot-preview.svg",
+                                                 "caption":  "Offline demo with 24 log entries and 2 alerts. Seven checkout errors formed a single incident involving the PostgreSQL connection pool.",
+                                                 "frame":  "wide"
+                                             }
+                                         ],
+                         "links":  {
+                                       "repo":  "https://github.com/GalSasson6/triagepilot"
+                                   },
+                         "mentions":  [
+                                          {
+                                              "label":  "Sample Report",
+                                              "url":  "https://github.com/GalSasson6/triagepilot/blob/main/samples/outputs/cli_report.txt"
+                                          }
+                                      ],
+                         "oledText":  "MOD-01 TRIAGEPILOT // FASTAPI"
+                     },
+                     {
+                         "id":  "boatgame",
+                         "code":  "MOD-02",
+                         "order":  2,
                          "title":  "BoatGame",
                          "tagline":  "Modular boat building and island exploration game built in Unity 6.",
                          "summary":  "Build custom boats and amphibious vehicles block-by-block in a floating garage, sail across an archipelago, and collect resources for upgrades. Uses custom multi-point buoyancy physics (AddForceAtPosition) that recalculates mass, center of mass, and stability live as blocks are added or removed, paired with a swimming/crouching character controller and automated tests.",
@@ -87,12 +136,12 @@
                                                  "frame":  "wide"
                                              }
                                          ],
-                         "oledText":  "MOD-01 BOATGAME // UNITY 6"
+                         "oledText":  "MOD-02 BOATGAME // UNITY 6"
                      },
                      {
                          "id":  "drift-city",
-                         "code":  "MOD-02",
-                         "order":  2,
+                         "code":  "MOD-03",
+                         "order":  3,
                          "title":  "Drift City 3D",
                          "tagline":  "Browser-based 3D top-down driving and drifting game built with Three.js.",
                          "summary":  "Top-down driving game set in an endless procedurally generated city, modeled on the handling of Absolute Drift. Uses a decoupled bicycle-model drift physics engine with adjustable handling, AI rival races, police chases, online multiplayer, an in-game shop with unlockable drift trails, airport departures to a tropical island map, and headless Node simulation scripts for tuning handling, traffic, chases, and races.",
@@ -149,12 +198,12 @@
                                               "url":  "https://www.linkedin.com/feed/update/urn:li:activity:7513515283332911104/"
                                           }
                                       ],
-                         "oledText":  "MOD-02 DRIFT CITY // THREE.JS"
+                         "oledText":  "MOD-03 DRIFT CITY // THREE.JS"
                      },
                      {
                          "id":  "nourish",
-                         "code":  "MOD-03",
-                         "order":  3,
+                         "code":  "MOD-04",
+                         "order":  4,
                          "title":  "Nourish",
                          "tagline":  "Meal and progress-photo tracker for Web and native SwiftUI iOS.",
                          "summary":  "Mobile-first nutrition tracker using Gemini to estimate calories and macros from meal photos or text and sort progress photos by pose, with every AI estimate editable before saving. Built both as a React/TypeScript web app (with multi-key Gemini rotation and USDA FoodData Central lookup) and a native SwiftUI iOS port compiled on Linux via xtool, including Keychain storage and home-screen calorie widgets.",
@@ -197,12 +246,12 @@
                          "links":  {
                                        "repo":  "https://github.com/GalSasson6/nourish"
                                    },
-                         "oledText":  "MOD-03 NOURISH // WEB + iOS"
+                         "oledText":  "MOD-04 NOURISH // WEB + iOS"
                      },
                      {
                          "id":  "mind-map",
-                         "code":  "MOD-04",
-                         "order":  4,
+                         "code":  "MOD-05",
+                         "order":  5,
                          "title":  "Mind Map",
                          "tagline":  "Interactive course mind-mapping workspace with LaTeX, Typst, sketching, and Gemini OCR.",
                          "summary":  "Next.js study app where each university course is organized as an interactive, auto-laid-out node graph. Nodes support Markdown, GFM tables, KaTeX math, Typst-to-SVG diagrams, Hebrew handwriting fonts, and an inline drawing pad, with Gemini OCR and summarization backed by automatic API key rotation and model fallback.",
@@ -244,12 +293,12 @@
                          "links":  {
                                        "repo":  "https://github.com/GalSasson6/mindmap_V2"
                                    },
-                         "oledText":  "MOD-04 MIND MAP // NEXT.JS"
+                         "oledText":  "MOD-05 MIND MAP // NEXT.JS"
                      },
                      {
                          "id":  "studyhelper",
-                         "code":  "MOD-05",
-                         "order":  5,
+                         "code":  "MOD-06",
+                         "order":  6,
                          "title":  "StudyHelper",
                          "tagline":  "Overtime-aware Windows 11 Pomodoro desktop app with streak analytics and focus alerts.",
                          "summary":  "Compact Electron desktop timer with native Windows 11 Mica styling. When a study block ends, it prompts whether you finished or want to keep going; overtime automatically earns proportional extra break time. Includes planned-vs-overtime charts, streak tracking, wake-on-unlock auto-open, and optional distraction alerts when Discord or X/Twitter takes window focus.",
@@ -303,12 +352,12 @@
                                              "controlsHint":  "Wait 5s or click \u0027Skip to End\u0027 to test the \u0027Keep Studying (+Overtime)\u0027 break calculation",
                                              "launchLabel":  "Try Overtime Timer Demo"
                                          },
-                         "oledText":  "MOD-05 STUDYHELPER // ELECTRON"
+                         "oledText":  "MOD-06 STUDYHELPER // ELECTRON"
                      },
                      {
                          "id":  "spotify-iphone-screen",
-                         "code":  "MOD-06",
-                         "order":  6,
+                         "code":  "MOD-07",
+                         "order":  7,
                          "title":  "Spotify Screen for iPhone",
                          "tagline":  "Native iOS 17+ SwiftUI Spotify desk display with synced lyrics and listen counters.",
                          "summary":  "Dedicated always-on landscape iPhone desk display built in native SwiftUI (iOS 17+) and compiled on Linux via xtool. Displays live Spotify playback, artwork, time-synced LRCLIB lyrics, Up Next queue, active output device, and persistent per-song and per-artist listen counters.",
@@ -353,12 +402,12 @@
                                              "controlsHint":  "Switch tracks, scrub the progress bar, and watch synced lyrics advance",
                                              "launchLabel":  "Try iPhone Desk Simulator"
                                          },
-                         "oledText":  "MOD-06 SPOTIFY DECK // SWIFTUI"
+                         "oledText":  "MOD-07 SPOTIFY DECK // SWIFTUI"
                      },
                      {
                          "id":  "esp32-smart-desk-dashboard",
-                         "code":  "MOD-07",
-                         "order":  7,
+                         "code":  "MOD-08",
+                         "order":  8,
                          "title":  "ESP32 Smart Desk Dashboard",
                          "tagline":  "Embedded C++ 7-inch touch dashboard for Spotify, lyrics, Jira tasks, system stats, and smart home controls.",
                          "summary":  "Embedded C++ dashboard built with PlatformIO for an ESP32 7-inch touchscreen display. Integrates real-time Spotify playback (OAuth refresh token flow), synced lyrics, Jira task tracking, live Glances server telemetry, and smart home TV and lighting controls over custom Wi-Fi API clients.",
@@ -403,12 +452,12 @@
                          "links":  {
                                        "repo":  "https://github.com/GalSasson6/IOT"
                                    },
-                         "oledText":  "MOD-07 ESP32 DECK // C++ 7-INCH"
+                         "oledText":  "MOD-08 ESP32 DECK // C++ 7-INCH"
                      },
                      {
                          "id":  "micha-follower",
-                         "code":  "MOD-08",
-                         "order":  8,
+                         "code":  "MOD-09",
+                         "order":  9,
                          "title":  "Micha.Stocks Monitor",
                          "tagline":  "Automated YouTube market video analyzer and Hebrew Telegram alert service.",
                          "summary":  "Self-hosted Python and Docker service that monitors the @Micha.Stocks YouTube feed, analyzes new uploads with Gemini (falling back to Hebrew auto-captions and rotating API keys automatically), computes technical indicator scores via yfinance, stores 90-day mention history in SQLite, and sends structured Hebrew Telegram summaries with video timestamps.",
@@ -451,12 +500,12 @@
                          "links":  {
                                        "repo":  "https://github.com/GalSasson6/micha_follower"
                                    },
-                         "oledText":  "MOD-08 MICHA.STOCKS // PYTHON"
+                         "oledText":  "MOD-09 MICHA.STOCKS // PYTHON"
                      },
                      {
                          "id":  "windreport",
-                         "code":  "MOD-09",
-                         "order":  9,
+                         "code":  "MOD-10",
+                         "order":  10,
                          "title":  "WindReport",
                          "tagline":  "Multi-model kitesurfing forecast engine and PNG chart Telegram bot.",
                          "summary":  "Node.js service that evaluates six-day multi-model Windguru forecasts for Beit Yannai and Haifa and sends alerts only when sustained wind exceeds 12 knots with high model agreement. Renders weekly forecast digests on the fly as PNG charts via resvg showing wind speeds, gusts, direction, and confidence bands in local time.",
@@ -494,12 +543,12 @@
                                                  "frame":  "phone"
                                              }
                                          ],
-                         "oledText":  "MOD-09 WINDREPORT // NODE.JS"
+                         "oledText":  "MOD-10 WINDREPORT // NODE.JS"
                      },
                      {
                          "id":  "fastexplorer",
-                         "code":  "MOD-10",
-                         "order":  10,
+                         "code":  "MOD-11",
+                         "order":  11,
                          "title":  "FastExplorer",
                          "tagline":  "Native Windows 10/11 C#/Win32 File Explorer replacement — 6–11× faster on 100k files.",
                          "summary":  "Native Windows File Explorer replacement written in C# with direct Win32 filesystem APIs to remove UI lag in large directories. In 100,000-file benchmarks, it enumerates and renders in 327 ms compared to 3,637 ms in stock Windows File Explorer (11.1× faster).",
@@ -538,12 +587,12 @@
                                              "controlsHint":  "Pick 25k / 100k / 250k files and click \u0027Run Race\u0027 to compare load latency",
                                              "launchLabel":  "Run Benchmark Comparison"
                                          },
-                         "oledText":  "MOD-10 FASTEXPLORER // WIN32"
+                         "oledText":  "MOD-11 FASTEXPLORER // WIN32"
                      },
                      {
                          "id":  "workout-camera",
-                         "code":  "MOD-11",
-                         "order":  11,
+                         "code":  "MOD-12",
+                         "order":  12,
                          "title":  "Workout Camera",
                          "tagline":  "Client-side MediaPipe Pose workout games and real-time plank form coach.",
                          "summary":  "Browser-based computer-vision fitness app running MediaPipe Pose locally over WebRTC with no backend. Push-ups drive Boss Fight and Flappy Bird mini-games, while the side-view Plank Coach tracks shoulder–hip–ankle alignment against calibrated 178°–192° bands, draws live posture overlays, and pauses the timer whenever form breaks.",
@@ -577,12 +626,12 @@
                                                  "frame":  "browser"
                                              }
                                          ],
-                         "oledText":  "MOD-11 WORKOUT CAM // MEDIAPIPE"
+                         "oledText":  "MOD-12 WORKOUT CAM // MEDIAPIPE"
                      },
                      {
                          "id":  "yad2-enlister",
-                         "code":  "MOD-12",
-                         "order":  12,
+                         "code":  "MOD-13",
+                         "order":  13,
                          "title":  "Yad2 Enlister",
                          "tagline":  "Mobile photo-to-listing automation server using Gemini and Playwright.",
                          "summary":  "Self-hosted Node.js tool for posting classified ads from a phone without browser extensions. Gemini identifies the photographed item, checks local web pricing, and generates an editable Hebrew draft; a server-side Playwright Chromium instance fills out the Yad2 form and streams back a phone-sized interactive preview for login, edits, and publishing.",
@@ -616,12 +665,12 @@
                                                  "frame":  "phone"
                                              }
                                          ],
-                         "oledText":  "MOD-12 YAD2 ENLISTER // NODE.JS"
+                         "oledText":  "MOD-13 YAD2 ENLISTER // NODE.JS"
                      },
                      {
                          "id":  "yad2-car-alerts",
-                         "code":  "MOD-13",
-                         "order":  13,
+                         "code":  "MOD-14",
+                         "order":  14,
                          "title":  "Yad2 Car Alerts",
                          "tagline":  "Hourly Yad2 vehicle scanner and peer-group deal grader for Telegram.",
                          "summary":  "Dockerized Python and Playwright service that checks Yad2 hourly for Chevrolet Savana and Suzuki Jimny listings, enriches each ad with mileage, ownership history, and seller details, and grades asking prices against comparable listings by year, engine, and mileage. Listings scoring 85/100 or above trigger Telegram photo alerts with an A–F grade, expected price, confidence score, and direct listing link, backed by an optional noVNC browser inside Docker.",
@@ -659,12 +708,12 @@
                                                  "frame":  "phone"
                                              }
                                          ],
-                         "oledText":  "MOD-13 CAR ALERTS // PLAYWRIGHT"
+                         "oledText":  "MOD-14 CAR ALERTS // PLAYWRIGHT"
                      },
                      {
                          "id":  "polydeals",
-                         "code":  "MOD-14",
-                         "order":  14,
+                         "code":  "MOD-15",
+                         "order":  15,
                          "title":  "PolyDeals (PolySpike Alerts)",
                          "tagline":  "Real-time Polymarket volume-spike and whale-trade Telegram alert bot.",
                          "summary":  "Dockerized Python monitoring service that tracks 24-hour Polymarket volume snapshots and Polywhaler whale trades. Sends Telegram alerts with market context and direct links whenever a market crosses configured volume-velocity or whale-size thresholds.",
@@ -704,12 +753,12 @@
                                              "controlsHint":  "Adjust the spike threshold slider or click \u0027Inject Whale Trade\u0027 to preview alert output",
                                              "launchLabel":  "Open Alert Feed Simulator"
                                          },
-                         "oledText":  "MOD-14 POLYDEALS // PYTHON"
+                         "oledText":  "MOD-15 POLYDEALS // PYTHON"
                      },
                      {
                          "id":  "examfinder",
-                         "code":  "MOD-15",
-                         "order":  15,
+                         "code":  "MOD-16",
+                         "order":  16,
                          "title":  "ExamFinder (FileScanner v2)",
                          "tagline":  "Automated past-exam PDF crawler, Gemini topic classifier, and per-topic question cropper.",
                          "summary":  "Windows Python pipeline that turns unsorted university course folders into organized exam-prep packs. Crawls synced directories and .lnk shortcuts via pywin32, deduplicates exams by year without modifying originals, classifies questions against a course syllabus using Gemini (with key rotation), exports filterable Excel trackers via openpyxl, and uses PyMuPDF to detect Hebrew/English question headers and crop per-topic question images.",
@@ -747,7 +796,7 @@
                          "links":  {
                                        "repo":  "https://github.com/GalSasson6/ExamFinder"
                                    },
-                         "oledText":  "MOD-15 EXAMFINDER // PYMUPDF"
+                         "oledText":  "MOD-16 EXAMFINDER // PYMUPDF"
                      }
                  ]
 }
