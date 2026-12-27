@@ -1,3 +1,4 @@
+import { AnalyticsSettings, track } from './components/AnalyticsSettings';
 import { useEffect, useMemo, useState } from 'react';
 import {
   Command,
@@ -112,6 +113,7 @@ export function App() {
   };
 
   const openProject = (project: ProjectItem, tab: 'overview' | 'play' = 'overview') => {
+    track('project_open', { project_name: project.title, project_id: project.id, project_tab: tab });
     setModalInitialTab(tab);
     setSelectedProject(project);
   };
@@ -224,7 +226,7 @@ export function App() {
 
             {profile.linkedinUrl && (
               <a
-                href={profile.linkedinUrl}
+                href={profile.linkedinUrl} onClick={() => track('linkedin_click')}
                 target="_blank"
                 rel="noreferrer"
                 className="hw-btn"
@@ -236,7 +238,7 @@ export function App() {
             )}
 
             <a
-              href={profile.githubUrl}
+              href={profile.githubUrl} onClick={() => track('github_click')}
               target="_blank"
               rel="noreferrer"
               className="hw-btn hw-btn-accent"
@@ -413,11 +415,12 @@ export function App() {
           </span>
           <div className="footer-right">
             <span>PRESS CTRL+K TO SEARCH</span>
-            <a href={profile.githubUrl} target="_blank" rel="noreferrer" className="footer-link">
+            <AnalyticsSettings />
+            <a href={profile.githubUrl} onClick={() => track('github_click')} target="_blank" rel="noreferrer" className="footer-link">
               GitHub
             </a>
             {profile.linkedinUrl && (
-              <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" className="footer-link">
+              <a href={profile.linkedinUrl} onClick={() => track('linkedin_click')} target="_blank" rel="noreferrer" className="footer-link">
                 LinkedIn
               </a>
             )}

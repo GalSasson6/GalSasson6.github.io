@@ -1545,6 +1545,7 @@ a {
 }
 
 .footer-right {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -1893,3 +1894,29 @@ a {
     min-width: 0;
   }
 }
+
+
+.analytics-link {
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.analytics-choice {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 40;
+  width: min(380px, 100% - 32px);
+  padding: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg-elev);
+  color: var(--text);
+  box-shadow: 0 8px 32px #0008;
+  font: 14px/1.5 var(--font-sans);
+}
+
+.analytics-choice a { color: var(--cyan); }
+.analytics-choice button { margin: 12px 8px 0 0; }
